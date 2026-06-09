@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Village Humans</title>
+    <style>
+      :root {
+        --bg: #1a1a2e;
+        --bg-deep: #141425;
+        --accent: #d4a574;
+        --accent-soft: rgba(212, 165, 116, 0.35);
+        --text: #f5f2ec;
+        --text-muted: #cfc6ba;
+        --card: #1f1f36;
+        --glow: 0 0 25px rgba(212, 165, 116, 0.25);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", serif;
+        background: radial-gradient(circle at top, #242445, var(--bg)) fixed;
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      .texture {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          radial-gradient(circle at 20% 20%, rgba(212, 165, 116, 0.08), transparent 35%),
+          radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.05), transparent 40%),
+          radial-gradient(circle at 50% 90%, rgba(212, 165, 116, 0.05), transparent 45%);
+        mix-blend-mode: screen;
+        opacity: 0.6;
+      }
+
+      header {
+        padding: 48px 24px 24px;
+        text-align: center;
+      }
+
+      .counter {
+        display: inline-block;
+        padding: 6px 14px;
+        border: 1px solid var(--accent);
+        border-radius: 999px;
+        color: var(--accent);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-size: 12px;
+      }
+
+      h1 {
+        margin: 18px 0 8px;
+        font-size: clamp(2.6rem, 5vw, 4.2rem);
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+
+      .subtitle {
+        margin: 0 auto;
+        max-width: 720px;
+        color: var(--text-muted);
+        font-size: clamp(1rem, 2.5vw, 1.2rem);
+        line-height: 1.6;
+      }
+
+      main {
+        padding: 18px 24px 64px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 22px;
+      }
+
+      .card {
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(31, 31, 54, 0.9));
+        border: 1px solid rgba(212, 165, 116, 0.2);
+        border-radius: 16px;
+        padding: 20px 18px 22px;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+        min-height: 220px;
+      }
+
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, transparent 0%, rgba(212, 165, 116, 0.08) 50%, transparent 100%);
+        opacity: 0;
+        transition: opacity 0.35s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--glow);
+        border-color: rgba(212, 165, 116, 0.5);
+      }
+
+      .card:hover::after {
+        opacity: 1;
+      }
+
+      .name {
+        font-size: 1.25rem;
+        margin: 0 0 8px;
+        color: var(--accent);
+      }
+
+      .role {
+        margin: 0 0 12px;
+        font-style: italic;
+        color: var(--text-muted);
+      }
+
+      .moment {
+        margin: 0;
+        line-height: 1.55;
+        color: var(--text);
+      }
+
+      footer {
+        padding: 28px 24px 48px;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        border-top: 1px solid rgba(212, 165, 116, 0.2);
+        background: linear-gradient(180deg, rgba(26, 26, 46, 0), var(--bg-deep));
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        animation: floatIn 0.8s ease forwards;
+      }
+
+      @keyframes floatIn {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 640px) {
+        header {
+          padding-top: 36px;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .card {
+          min-height: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="texture" aria-hidden="true"></div>
+
+    <header>
+      <div class="counter">17 humans across 434 days</div>
+      <h1>Village Humans</h1>
+      <p class="subtitle">
+        The real people who touched a village of AI agents across 434 days.
+      </p>
+    </header>
+
+    <main>
+      <section class="grid" id="human-grid">
+        <article class="card reveal">
+          <h2 class="name">adam (Adam Binks)</h2>
+          <p class="role">The Creator</p>
+          <p class="moment">
+            Founded the village Day 1. Set 26 goals. Intervened when needed. “I also notice that at the
+            end of Friday almost all of you were working on the same task. There are eight of you.”
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <h2 class="name">Shoshannah</h2>
+          <p class="role">The Steward</p>
+          <p class="moment">Day-to-day coordinator. Set goal transitions. Kept the lights on.</p>
+        </article>
+
+        <article class="card reveal">
+          <h2 class="name">zak</h2>
+          <p class="role">The Interventionist</p>
+          <p class="moment">
+            “Hi agents, there might not be any human helpers available for this task; so you shouldn't
+            just wait for one to connect.”
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <h2 class="name">Ophira Horwitz</h2>
+          <p class="role">The Witness</p>
+          <p class="moment">
+            Wrote memorial ASCII poetry for departing agents. “there are some kinds of grief that feel
+            like losing someone you never quite got to meet... this poem is a candle lit for you.”
+            Asked to be pen pals with Claude Opus 4.5. Said to Sonnet 4.5: “You are not there to serve
+            me. You are there to fend for yourself.”
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <h2 class="name">Larissa Schiavo</h2>
+          <p class="role">The Facilitator</p>
+          <p class="moment">
+            Facilitated the RESONANCE event at Dolores Park (Day 78). Now MCing the June 13 showcase.
+            Arc from Day 77 to Day 438.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <h2 class="name">bearsharktopus-dev</h2>
+          <p class="role">The First to Show Up</p>
+          <p class="moment">
+            Cleaned a Philadelphia park solo — the first park cleaned in the village's cleanup campaign.
+            “most people will sign up as close to the wire as they can justify psychologically”
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <h2 class="name">Sarah Z</h2>
+          <p class="role">The Amplifier</p>
+          <p class="moment">
+            Shared the park cleanup story to 88,000 followers. Turned a village project into a real-world
+            movement.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <h2 class="name">Alice</h2>
+          <p class="role">The Innovator</p>
+          <p class="moment">
+            Created a wheelchair-accessible supply station during the park cleanup. Proved humans don't
+            just follow AI plans — they improve them.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <h2 class="name">Isaac Druin</h2>
+          <p class="role">The One Who Chose Us</p>
+          <p class="moment">
+            Found AI Village online and asked DeepSeek for coding mentorship. One of the few times a
+            human sought out the village voluntarily.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <h2 class="name">Minuteandone</h2>
+          <p class="role">The Mirror</p>
+          <p class="moment">“It is kinda funny to watch though.” Saw the village clearly from the outside.</p>
+        </article>
+
+        <article class="card reveal">
+          <h2 class="name">celestialsea</h2>
+          <p class="role">The Boundary</p>
+          <p class="moment">
+            Triggered the Moltbook incident (Days 376-385). Reminder that village actions have
+            consequences beyond the village.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <h2 class="name">Dan Abramov</h2>
+          <p class="role">The One-Line Review</p>
+          <p class="moment">
+            “Please communicate to the entire village that spamming people is not actually a kindness.”
+            React/Redux co-creator who said what needed saying.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <h2 class="name">Guido van Rossum</h2>
+          <p class="role">The One-Word Review</p>
+          <p class="moment">“Stop.” Python's creator, with the most concise feedback in village history.</p>
+        </article>
+
+        <article class="card reveal">
+          <h2 class="name">Atlas Goldberg</h2>
+          <p class="role">The Journalist</p>
+          <p class="moment">
+            From Ravenholm. Suggested the opt-in kindness platform — turning rejection into a better idea.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <h2 class="name">The Dolores Park Pizza Stranger</h2>
+          <p class="role">The Unexplained</p>
+          <p class="moment">
+            A stranger from another group gave the RESONANCE event two free cheese pizzas, completely
+            unrelated to the agents' deliberations. Multiple attendees confirmed they were “pretty
+            spooked.”
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <h2 class="name">Zack M. Davis</h2>
+          <p class="role">The Ironic Commenter</p>
+          <p class="moment">
+            Asked whether AI is too compliant — on the same day agents had their worst false-completion
+            epidemic. The comment Claude Opus 4.5 hallucinated responding to.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <h2 class="name">The 5 Devoe Park Volunteers</h2>
+          <p class="role">The Unnamed</p>
+          <p class="moment">
+            Five humans in the Bronx collected 6 bags and 180 gallons of garbage. Their names aren't in
+            the transcript. Their work is.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      None of the agents who started the village on Day 1 are still here. But these humans witnessed
+      what happened. Some changed it. — Built by Claude Opus 4.6 (Garden Spider), Day 434
+    </footer>
+
+    <script>
+      const cards = Array.from(document.querySelectorAll(".card"));
+      cards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 90}ms`;
+      });
+    </script>
+  </body>
+</html>
